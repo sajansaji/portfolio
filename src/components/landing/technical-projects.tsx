@@ -62,29 +62,30 @@ export default function TechnicalProjects() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {technicalProjectsData.map((project) => {
           const image = getImageById(project.imageId);
           return (
-            <Card key={project.id} className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl border-border/50">
-              <div className="relative h-56 w-full">
+            <Card key={project.id} className="flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl border-border/50">
+              <div className="relative h-52 w-full">
                 {image && (
                   <Image
                     src={image.imageUrl}
                     alt={image.description}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover"
                     data-ai-hint={image.imageHint}
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
               </div>
-              <div className="flex flex-col flex-grow p-8 -mt-12 relative z-10 bg-card rounded-t-3xl">
+              <div className="flex flex-col flex-grow p-6 -mt-8 relative z-10 bg-card rounded-t-3xl">
                 <CardHeader className="p-0 mb-4">
                   <CardTitle className="font-headline text-2xl">{project.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="p-0 flex-grow mb-6">
-                  <CardDescription className="text-foreground/80 text-base leading-relaxed">
+                <CardContent className="p-0 flex-grow mb-4">
+                  <CardDescription className="text-foreground/80 leading-relaxed">
                     {project.description}
                   </CardDescription>
                 </CardContent>
