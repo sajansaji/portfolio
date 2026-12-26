@@ -5,7 +5,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Sajan Saji | Portfolio',
-  description: "Sajan Saji's developer portfolio.",
+  description:
+    'Portfolio of Sajan Saji — software engineer specializing in embedded systems, computer vision, and edge AI.',
 };
 
 export default function RootLayout({

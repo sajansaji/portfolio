@@ -1,0 +1,82 @@
+import Image from 'next/image';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { ExternalLink } from 'lucide-react';
+import { getImageById } from '@/lib/placeholder-images';
+
+export type ProjectCardData = {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  imageId: string;
+  link?: string;
+  linkText?: string;
+};
+
+type ProjectCardProps = {
+  project: ProjectCardData;
+};
+
+export default function ProjectCard({ project }: ProjectCardProps) {
+  const image = getImageById(project.imageId);
+
+  return (
+    <Card className="group flex flex-col overflow-hidden border-primary/10 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+      <div className="relative h-52 w-full bg-accent/5 overflow-hidden">
+        {image && (
+          <Image
+            src={image.imageUrl}
+            alt={image.description}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            data-ai-hint={image.imageHint}
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+      </div>
+      <div className="relative z-10 -mt-8 flex flex-grow flex-col rounded-t-3xl bg-card p-6">
+        <CardHeader className="p-0 mb-4">
+          <CardTitle className="font-headline text-2xl leading-snug">
+            {project.title}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-0 flex-grow mb-4">
+          <CardDescription className="text-foreground/80 leading-relaxed">
+            {project.description}
+          </CardDescription>
+        </CardContent>
+        <CardFooter className="p-0 mt-auto flex flex-col items-start gap-4">
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <Badge
+                key={tag}
+                variant="outline"
+                className="bg-primary/5 text-primary border-primary/20"
+              >
+                {tag}
+              </Badge>
+            ))}
+          </div>
+          {project.link && (
+            <Button variant="outline" size="sm" asChild className="mt-1">
+              <a href={project.link} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="mr-2 h-4 w-4" />
+                {project.linkText ?? 'Learn More'}
+              </a>
+            </Button>
+          )}
+        </CardFooter>
+      </div>
+    </Card>
+  );
+}

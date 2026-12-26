@@ -43,10 +43,10 @@ export default function Quote() {
   return (
     <div className="mt-6 max-w-3xl">
       <blockquote className="border-l-2 border-primary pl-4 italic text-foreground/70">
-        "{quote.text}"
+        &ldquo;{quote.text}&rdquo;
       </blockquote>
       <p className="mt-2 text-right text-sm font-medium text-foreground/50">
-        - {quote.author}
+        &mdash; {quote.author}
       </p>
     </div>
   );

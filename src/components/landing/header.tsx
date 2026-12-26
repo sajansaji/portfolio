@@ -11,18 +11,43 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 export default function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-        <a href="/" className="font-headline text-2xl font-bold text-primary">
-          Sajan Saji
-        </a>
+    <header
+      className={cn(
+        'sticky top-0 z-50 w-full pointer-events-none transition-[padding] duration-300 ease-out',
+        isScrolled ? 'px-4' : 'px-0'
+      )}
+    >
+      <div
+        className={cn(
+          'pointer-events-auto mx-auto flex h-16 items-center border transition-all duration-300 ease-out backdrop-blur',
+          isScrolled
+            ? 'max-w-6xl translate-y-3 rounded-2xl border-border/60 bg-background/85 px-5 shadow-lg shadow-black/10 backdrop-blur-md supports-[backdrop-filter]:bg-background/75 dark:shadow-black/40'
+            : 'max-w-full translate-y-0 rounded-none border-x-transparent border-t-transparent border-b-border/40 bg-background/95 px-4 shadow-none supports-[backdrop-filter]:bg-background/60'
+        )}
+      >
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
+          <a href="/" className="font-headline text-2xl font-bold text-primary">
+            Sajan Saji
+          </a>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-2 md:flex">
@@ -102,6 +127,7 @@ export default function Header() {
             </SheetContent>
           </Sheet>
         </div>
+      </div>
       </div>
     </header>
   );
