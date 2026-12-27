@@ -26,6 +26,7 @@ const technicalProjectsData: ProjectCardData[] = [
       'Built a BART-Large-CNN-based summarization tool with multilingual translation support, developed using Python, React (Vite), and Tailwind CSS.',
     tags: ['Python', 'React', 'Tailwind CSS', 'BART', 'NLP'],
     imageId: 'project-8',
+    statusBadge: 'Production System • NDA',
   },
   {
     id: 'tech-4',
@@ -34,6 +35,7 @@ const technicalProjectsData: ProjectCardData[] = [
       'Automated visitor entry using OCR text extraction, built with React and PyTesseract for computer vision processing.',
     tags: ['React', 'Python', 'OCR', 'PyTesseract', 'Computer Vision'],
     imageId: 'project-9',
+    statusBadge: 'Production System • NDA',
   },
   {
     id: 'tech-5',

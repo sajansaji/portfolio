@@ -1,7 +1,7 @@
-import { Badge } from '@/components/ui/badge';
+// import { Badge } from '@/components/ui/badge';
 
-const multiSocPlatforms = ['Texas Instruments (TI)', 'Renesas', 'NXP'];
-const foundationalTopics = ['AAOS', 'AOSP', 'Camera Tuning & Calibration'];
+// const multiSocPlatforms = ['Texas Instruments (TI)', 'Renesas', 'NXP'];
+// const foundationalTopics = ['AAOS', 'AOSP', 'Camera Tuning & Calibration'];
 
 export default function About() {
   return (
@@ -19,6 +19,7 @@ export default function About() {
           </p>
         </div>
 
+        {/*
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-border/60">
           <div className="flex flex-col items-center md:items-start gap-3">
             <h3 className="text-xs font-semibold uppercase tracking-widest text-foreground/60">
@@ -54,6 +55,7 @@ export default function About() {
             </div>
           </div>
         </div>
+        */}
       </div>
     </section>
   );

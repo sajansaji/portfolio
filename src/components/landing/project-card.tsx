@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Lock } from 'lucide-react';
 import { getImageById } from '@/lib/placeholder-images';
 
 export type ProjectCardData = {
@@ -20,6 +20,7 @@ export type ProjectCardData = {
   imageId: string;
   link?: string;
   linkText?: string;
+  statusBadge?: string;
 };
 
 type ProjectCardProps = {
@@ -42,7 +43,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             data-ai-hint={image.imageHint}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent dark:from-background/80" />
       </div>
       <div className="relative z-10 -mt-8 flex flex-grow flex-col rounded-t-3xl bg-card p-6">
         <CardHeader className="p-0 mb-4">
@@ -67,6 +68,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               </Badge>
             ))}
           </div>
+          {project.statusBadge && (
+            <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/50 px-2.5 py-1 text-xs font-medium text-muted-foreground">
+              <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+              {project.statusBadge}
+            </span>
+          )}
           {project.link && (
             <Button variant="outline" size="sm" asChild className="mt-1">
               <a href={project.link} target="_blank" rel="noopener noreferrer">
