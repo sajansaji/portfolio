@@ -3,26 +3,34 @@ import ProjectCard, { type ProjectCardData } from '@/components/landing/project-
 const projectsData: ProjectCardData[] = [
   {
     id: 'project-5',
-    title: 'Advanced Driver Monitoring System',
+    title: 'Advanced Driver Assistance System (ADAS)',
     description:
       'Developed a real-time ADAS object detection system on an embedded platform that processes video frames to detect obstacles, pedestrians, and vehicles. Generates driver warnings and logs event-based video data, currently operating as a Level 0 warning-only system.',
-    tags: ['OpenCV', 'Python', 'GStreamer', 'Embedded Linux', 'SOME/IP', 'AI', 'Object Detection'],
+    tags: ['OpenCV', 'Python', 'GStreamer', 'Embedded Linux', 'SOME/IP (vsomeip)', 'AI', 'Object Detection'],
     imageId: 'project-5',
+  },
+  {
+    id: 'project-aebs',
+    title: 'On-Site AEBS Verification & Validation (V&V)',
+    description:
+      'Executed client-site verification and validation (V&V) for Advanced Emergency Braking Systems (AEBS) per AIS-162 standards, including camera and radar calibration and end-to-end functional testing.',
+    tags: ['AEBS', 'AIS-162', 'V&V', 'Camera Calibration', 'Radar Calibration', 'ADAS'],
+    imageId: 'project-aebs',
   },
   {
     id: 'project-1',
     title: 'Driver Monitoring System',
     description:
-      'Developed a real-time Driver Monitoring System on an embedded Linux platform using image classification. Performs continuous AI inference to detect critical driver states, logs events via SOME/IP, and sends triggered video clips with detailed logs to a connected server on the same network.',
-    tags: ['Python', 'C++', 'GStreamer', 'TI Edge AI SDK', 'Embedded Linux', 'Yocto', 'Image Classification', 'SOME/IP'],
+      'Developed a real-time Driver Monitoring System on an embedded Linux platform using image classification. Performs continuous AI inference to detect critical driver states, logs events via SOME/IP (vsomeip), and sends triggered video clips with detailed logs to a connected server on the same network.',
+    tags: ['Python', 'C++', 'GStreamer', 'TI Edge AI SDK', 'Embedded Linux', 'Yocto', 'Image Classification', 'SOME/IP (vsomeip)'],
     imageId: 'project-1',
   },
   {
     id: 'project-2',
-    title: 'vSomeIP-Based Inter-Processor Communication',
+    title: 'SOME/IP (vsomeip) Inter-Processor Communication',
     description:
-      'Implemented reliable inter-processor communication between embedded Linux and Android systems using vSomeIP to transmit AI inference results in real time.',
-    tags: ['C++', 'vSomeIP', 'Linux IPC', 'Embedded Networking'],
+      'Implemented reliable inter-processor communication between embedded Linux and Android systems using SOME/IP (vsomeip) to transmit AI inference results in real time.',
+    tags: ['C++', 'SOME/IP (vsomeip)', 'Linux IPC', 'Embedded Networking'],
     imageId: 'project-2',
   },
   {

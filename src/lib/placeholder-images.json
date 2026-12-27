@@ -8,9 +8,9 @@
     },
     {
       "id": "project-2",
-      "description": "Inter-processor communication between Embedded Linux and Android SoCs over SOME/IP.",
+      "description": "Inter-processor communication between Embedded Linux and Android SoCs over SOME/IP (vsomeip).",
       "imageUrl": "/images/vsomeip-ipc.jpg",
-      "imageHint": "vSomeIP IPC"
+      "imageHint": "SOME/IP (vsomeip) IPC"
     },
     {
       "id": "project-3",
@@ -59,6 +59,12 @@
       "description": "Minimalist Linux desktop setup running scheduled wallpaper automation with clock and cron widgets.",
       "imageUrl": "/images/linux-wallpaper-auto.jpg",
       "imageHint": "Linux wallpaper automator"
+    },
+    {
+      "id": "project-aebs",
+      "description": "On-site AEBS verification and validation on a proving ground with a commercial truck and camera/radar calibration overlays.",
+      "imageUrl": "/images/aebs-vv-truck.jpg",
+      "imageHint": "AEBS V&V truck testing"
     }
   ]
 }

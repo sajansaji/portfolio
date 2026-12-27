@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Download, Github, Linkedin, Mail, Menu } from 'lucide-react';
+import { CheckCircle2, Download, Github, Linkedin, Mail, Menu } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import {
   Sheet,
@@ -14,10 +14,26 @@ import {
 import { useEffect, useState } from 'react';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export default function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { toast } = useToast();
+
+  const handleResumeDownload = () => {
+    toast({
+      title: 'Resume download started',
+      description: (
+        <span className="flex items-start gap-2 mt-1">
+          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+          <span>Sajan_Saji_Resume.pdf is downloading. Thanks for checking out my profile!</span>
+        </span>
+      ),
+      duration: 4000,
+      className: 'border-primary/30',
+    });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,7 +84,11 @@ export default function Header() {
           </Button>
           <ThemeToggle />
           <Button asChild>
-            <a href="/Sajan_Saji_Resume.pdf" download="Sajan_Saji_Resume.pdf">
+            <a
+              href="/Sajan_Saji_Resume.pdf"
+              download="Sajan_Saji_Resume.pdf"
+              onClick={handleResumeDownload}
+            >
               <Download className="mr-2" />
               Resume
             </a>
@@ -96,7 +116,10 @@ export default function Header() {
                   <a
                     href="/Sajan_Saji_Resume.pdf"
                     download="Sajan_Saji_Resume.pdf"
-                    onClick={() => setIsSheetOpen(false)}
+                    onClick={() => {
+                      setIsSheetOpen(false);
+                      handleResumeDownload();
+                    }}
                   >
                     <Download className="mr-2" />
                     Download Resume
