@@ -1,4 +1,5 @@
 import ProjectCard, { type ProjectCardData } from '@/components/landing/project-card';
+import ScrollReveal from '@/components/motion/scroll-reveal';
 
 const projectsData: ProjectCardData[] = [
   {
@@ -54,15 +55,22 @@ const projectsData: ProjectCardData[] = [
 export default function Projects() {
   return (
     <section id="experience" className="container mx-auto py-16 md:py-24 px-4">
-      <div className="text-center mb-12">
+      <ScrollReveal variant="up" className="text-center mb-12">
         <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
           Professional Experience
         </h2>
-      </div>
+      </ScrollReveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projectsData.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {projectsData.map((project, index) => (
+          <ScrollReveal
+            key={project.id}
+            variant="scale"
+            delay={(index % 3) * 90}
+            className="h-full"
+          >
+            <ProjectCard project={project} />
+          </ScrollReveal>
         ))}
       </div>
     </section>

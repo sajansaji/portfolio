@@ -10,6 +10,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { BadgeCheck, ExternalLink } from 'lucide-react';
+import ScrollReveal from '@/components/motion/scroll-reveal';
 
 const certificationsData = [
   {
@@ -32,11 +33,11 @@ export default function Certifications() {
 
   return (
     <section id="certifications" className="container mx-auto py-16 md:py-24 px-4">
-      <div className="text-center mb-12">
+      <ScrollReveal variant="up" className="text-center mb-12">
         <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
           Certifications
         </h2>
-      </div>
+      </ScrollReveal>
 
       <div
         className={
@@ -45,9 +46,9 @@ export default function Certifications() {
             : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'
         }
       >
-        {certificationsData.map((cert) => (
+        {certificationsData.map((cert, index) => (
+          <ScrollReveal key={cert.id} variant="scale" delay={index * 90}>
           <Card
-            key={cert.id}
             className={`group overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl border-primary/15 ${
               isSingle ? 'flex flex-col md:flex-row items-center' : 'flex flex-col'
             }`}
@@ -118,6 +119,7 @@ export default function Certifications() {
               </CardFooter>
             </div>
           </Card>
+          </ScrollReveal>
         ))}
       </div>
     </section>

@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Lock } from 'lucide-react';
 import { getImageById } from '@/lib/placeholder-images';
+import { ParallaxImageFrame } from '@/components/motion/parallax-image-frame';
 
 export type ProjectCardData = {
   id: string;
@@ -31,19 +32,21 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const image = getImageById(project.imageId);
 
   return (
-    <Card className="group flex flex-col overflow-hidden border-primary/10 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <Card className="group flex h-full flex-col overflow-hidden border-primary/10 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
       <div className="relative h-52 w-full bg-accent/5 overflow-hidden">
-        {image && (
-          <Image
-            src={image.imageUrl}
-            alt={image.description}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            data-ai-hint={image.imageHint}
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent dark:from-background/80" />
+        <ParallaxImageFrame className="h-full w-full" offset={16}>
+          {image && (
+            <Image
+              src={image.imageUrl}
+              alt={image.description}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              data-ai-hint={image.imageHint}
+            />
+          )}
+        </ParallaxImageFrame>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent dark:from-background/80" />
       </div>
       <div className="relative z-10 -mt-8 flex flex-grow flex-col rounded-t-3xl bg-card p-6">
         <CardHeader className="p-0 mb-4">
