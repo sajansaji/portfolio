@@ -7,6 +7,7 @@ import Certifications from '@/components/landing/certifications';
 import Footer from '@/components/landing/footer';
 import ScrollProgress from '@/components/motion/scroll-progress';
 import CursorGlow from '@/components/motion/cursor-glow';
+import TraceDivider from '@/components/motion/trace-divider';
 
 export default function Home() {
   return (
@@ -17,8 +18,11 @@ export default function Home() {
       <main className="flex-grow">
         <Hero />
         <About />
+        <TraceDivider />
         <Projects />
+        <TraceDivider />
         <TechnicalProjects />
+        <TraceDivider />
         <Certifications />
       </main>
       <Footer />

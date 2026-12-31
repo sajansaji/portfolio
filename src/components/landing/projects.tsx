@@ -1,5 +1,7 @@
 import ProjectCard, { type ProjectCardData } from '@/components/landing/project-card';
 import ScrollReveal from '@/components/motion/scroll-reveal';
+import SplitTextReveal from '@/components/motion/split-text-reveal';
+import ScrambleText from '@/components/motion/scramble-text';
 
 const projectsData: ProjectCardData[] = [
   {
@@ -55,11 +57,15 @@ const projectsData: ProjectCardData[] = [
 export default function Projects() {
   return (
     <section id="experience" className="container mx-auto py-16 md:py-24 px-4">
-      <ScrollReveal variant="up" className="text-center mb-12">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-          Professional Experience
-        </h2>
-      </ScrollReveal>
+      <div className="text-center mb-12">
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.22em] text-primary/75">
+          <ScrambleText text="02 // EXPERIENCE" />
+        </p>
+        <SplitTextReveal
+          text="Professional Experience"
+          className="font-headline text-4xl md:text-5xl font-bold text-primary"
+        />
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projectsData.map((project, index) => (
@@ -69,7 +75,7 @@ export default function Projects() {
             delay={(index % 3) * 90}
             className="h-full"
           >
-            <ProjectCard project={project} />
+            <ProjectCard project={project} index={index} />
           </ScrollReveal>
         ))}
       </div>

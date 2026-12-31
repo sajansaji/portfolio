@@ -15,10 +15,19 @@ import { useEffect, useState } from 'react';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import ScrambleText from '@/components/motion/scramble-text';
+
+const SECTIONS = [
+  { id: 'about', label: '01 · ABOUT' },
+  { id: 'experience', label: '02 · EXPERIENCE' },
+  { id: 'projects', label: '03 · PROJECTS' },
+  { id: 'certifications', label: '04 · CERTIFICATIONS' },
+] as const;
 
 export default function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeChapter, setActiveChapter] = useState<{ id: string; label: string } | null>(null);
   const { toast } = useToast();
 
   const handleResumeDownload = () => {
@@ -37,7 +46,18 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setIsScrolled(y > 20);
+
+      const triggerY = y + window.innerHeight * 0.35;
+      let current: { id: string; label: string } | null = null;
+      for (const section of SECTIONS) {
+        const el = document.getElementById(section.id);
+        if (el && el.offsetTop <= triggerY) {
+          current = section;
+        }
+      }
+      setActiveChapter(current);
     };
 
     handleScroll();
@@ -61,9 +81,29 @@ export default function Header() {
         )}
       >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
-          <a href="/" className="font-headline text-2xl font-bold text-primary">
-            Sajan Saji
-          </a>
+          <div className="flex items-center gap-3">
+            <a href="/" className="font-headline text-2xl font-bold text-primary">
+              Sajan Saji
+            </a>
+            <div
+              className={cn(
+                'hidden lg:flex items-center gap-3 transition-all duration-300',
+                isScrolled && activeChapter
+                  ? 'opacity-100 translate-x-0'
+                  : 'opacity-0 -translate-x-2 pointer-events-none'
+              )}
+            >
+              <span aria-hidden="true" className="h-4 w-px bg-border/80" />
+              {activeChapter && (
+                <a
+                  href={`#${activeChapter.id}`}
+                  className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/60 transition-colors hover:text-primary"
+                >
+                  <ScrambleText text={activeChapter.label} scrambleOnChange />
+                </a>
+              )}
+            </div>
+          </div>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-2 md:flex">

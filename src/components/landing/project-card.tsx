@@ -13,6 +13,7 @@ import { ExternalLink, Lock } from 'lucide-react';
 import { getImageById } from '@/lib/placeholder-images';
 import { ParallaxImageFrame } from '@/components/motion/parallax-image-frame';
 import SpotlightSurface from '@/components/motion/spotlight-surface';
+import ScrambleText from '@/components/motion/scramble-text';
 
 export type ProjectCardData = {
   id: string;
@@ -27,10 +28,13 @@ export type ProjectCardData = {
 
 type ProjectCardProps = {
   project: ProjectCardData;
+  index?: number;
 };
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, index }: ProjectCardProps) {
   const image = getImageById(project.imageId);
+  const indexLabel =
+    typeof index === 'number' ? String(index + 1).padStart(2, '0') : null;
 
   return (
     <SpotlightSurface className="group rounded-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
@@ -52,6 +56,11 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </div>
       <div className="relative z-10 -mt-8 flex flex-grow flex-col rounded-t-3xl bg-card p-6">
         <CardHeader className="p-0 mb-4">
+          {indexLabel && (
+            <span className="mb-1.5 inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-primary/70">
+              <ScrambleText text={`// ${indexLabel}`} />
+            </span>
+          )}
           <CardTitle className="font-headline text-2xl leading-snug">
             {project.title}
           </CardTitle>
@@ -80,9 +89,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             </span>
           )}
           {project.link && (
-            <Button variant="outline" size="sm" asChild className="mt-1">
+            <Button variant="outline" size="sm" asChild className="group/btn mt-1">
               <a href={project.link} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 h-4 w-4" />
+                <ExternalLink className="mr-2 h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                 {project.linkText ?? 'Learn More'}
               </a>
             </Button>

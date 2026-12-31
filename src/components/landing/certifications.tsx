@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button';
 import { BadgeCheck, ExternalLink } from 'lucide-react';
 import ScrollReveal from '@/components/motion/scroll-reveal';
 import SpotlightSurface from '@/components/motion/spotlight-surface';
+import SplitTextReveal from '@/components/motion/split-text-reveal';
+import ScrambleText from '@/components/motion/scramble-text';
 
 const certificationsData = [
   {
@@ -34,11 +36,15 @@ export default function Certifications() {
 
   return (
     <section id="certifications" className="container mx-auto py-16 md:py-24 px-4">
-      <ScrollReveal variant="up" className="text-center mb-12">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-          Certifications
-        </h2>
-      </ScrollReveal>
+      <div className="text-center mb-12">
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.22em] text-primary/75">
+          <ScrambleText text="04 // CERTIFICATIONS" />
+        </p>
+        <SplitTextReveal
+          text="Certifications"
+          className="font-headline text-4xl md:text-5xl font-bold text-primary"
+        />
+      </div>
 
       <div
         className={
@@ -108,13 +114,13 @@ export default function Certifications() {
                     </Badge>
                   ))}
                 </div>
-                <Button variant="outline" size="sm" asChild className="mt-1">
+                <Button variant="outline" size="sm" asChild className="group/btn mt-1">
                   <a
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <ExternalLink className="mr-2 h-4 w-4" />
+                    <ExternalLink className="mr-2 h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                     Verify on Credly
                   </a>
                 </Button>
