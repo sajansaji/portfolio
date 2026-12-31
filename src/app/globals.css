@@ -116,6 +116,67 @@
   animation: float-cue 2.4s ease-in-out infinite;
 }
 
+.cursor-glow {
+  background: radial-gradient(
+    circle,
+    hsl(45 68% 52% / 0.1) 0%,
+    hsl(45 68% 52% / 0.04) 38%,
+    transparent 70%
+  );
+}
+
+.dark .cursor-glow {
+  background: radial-gradient(
+    circle,
+    hsl(45 68% 52% / 0.14) 0%,
+    hsl(45 68% 52% / 0.05) 38%,
+    transparent 70%
+  );
+}
+
+.spotlight-surface {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+}
+
+.spotlight-fill {
+  opacity: var(--spot-opacity);
+  transition: opacity 300ms ease;
+  background: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    hsl(45 68% 52% / 0.09),
+    transparent 65%
+  );
+}
+
+.dark .spotlight-fill {
+  background: radial-gradient(
+    380px circle at var(--spot-x) var(--spot-y),
+    hsl(45 68% 52% / 0.12),
+    transparent 65%
+  );
+}
+
+.spotlight-border {
+  opacity: var(--spot-opacity);
+  transition: opacity 300ms ease;
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--spot-x) var(--spot-y),
+    hsl(45 68% 52% / 0.55),
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -123,5 +184,10 @@
   .animate-hero-enter,
   .animate-float-cue {
     animation: none;
+  }
+  .cursor-glow,
+  .spotlight-fill,
+  .spotlight-border {
+    display: none;
   }
 }

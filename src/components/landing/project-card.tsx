@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { ExternalLink, Lock } from 'lucide-react';
 import { getImageById } from '@/lib/placeholder-images';
 import { ParallaxImageFrame } from '@/components/motion/parallax-image-frame';
+import SpotlightSurface from '@/components/motion/spotlight-surface';
 
 export type ProjectCardData = {
   id: string;
@@ -32,7 +33,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const image = getImageById(project.imageId);
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden border-primary/10 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <SpotlightSurface className="group rounded-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+      <Card className="flex h-full flex-col overflow-hidden border-primary/10">
       <div className="relative h-52 w-full bg-accent/5 overflow-hidden">
         <ParallaxImageFrame className="h-full w-full" offset={16}>
           {image && (
@@ -88,5 +90,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </CardFooter>
       </div>
     </Card>
+    </SpotlightSurface>
   );
 }

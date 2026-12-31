@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { BadgeCheck, ExternalLink } from 'lucide-react';
 import ScrollReveal from '@/components/motion/scroll-reveal';
+import SpotlightSurface from '@/components/motion/spotlight-surface';
 
 const certificationsData = [
   {
@@ -48,8 +49,9 @@ export default function Certifications() {
       >
         {certificationsData.map((cert, index) => (
           <ScrollReveal key={cert.id} variant="scale" delay={index * 90}>
+          <SpotlightSurface className="group rounded-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
           <Card
-            className={`group overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl border-primary/15 ${
+            className={`overflow-hidden border-primary/15 ${
               isSingle ? 'flex flex-col md:flex-row items-center' : 'flex flex-col'
             }`}
           >
@@ -119,6 +121,7 @@ export default function Certifications() {
               </CardFooter>
             </div>
           </Card>
+          </SpotlightSurface>
           </ScrollReveal>
         ))}
       </div>
